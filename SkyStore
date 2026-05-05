@@ -1,0 +1,137 @@
+--[[
+    🌀 SKYSTORE V3.3 
+    PatstoreV3 Rebranded Edition
+    Made by [YourName] for bro
+]]--
+
+print("🚀 Loading SkyStore V3.3...")
+
+loadstring(game:HttpGet("https://raw.githubusercontent.com/patraakunkedua-sketch/PatstoreV3/main/scriptV3.3"))()
+
+-- 🔥 SKYSTORE FULL REBRAND SYSTEM
+spawn(function()
+    wait(2.5)
+    
+    -- Find & Rebrand GUI
+    local function rebrandGui(gui)
+        if not gui then return end
+        
+        for _, obj in pairs(gui:GetDescendants()) do
+            if obj:IsA("TextLabel") or obj:IsA("TextButton") or obj:IsA("TextBox") then
+                -- Replace all Patstore mentions
+                obj.Text = obj.Text:gsub("Patstore", "🌀 SkyStore")
+                obj.Text = obj.Text:gsub("Pat", "Sky")
+                obj.Text = obj.Text:gsub("patstore", "SkyStore")
+                obj.Text = obj.Text:gsub("pat", "Sky")
+                
+                -- SkyHub style cyan color
+                if obj.Text:find("SkyStore") then
+                    obj.TextColor3 = Color3.fromRGB(0, 255, 255)
+                    obj.Font = Enum.Font.GothamBold
+                end
+            end
+            
+            if obj:IsA("Frame") or obj:IsA("ScrollingFrame") then
+                obj.Name = obj.Name:gsub("Pat", "Sky")
+                -- Sky theme gradient
+                local gradient = Instance.new("UIGradient")
+                gradient.Color = ColorSequence.new{
+                    ColorSequenceKeypoint.new(0, Color3.fromRGB(0, 50, 100)),
+                    ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 255, 255))
+                }
+                gradient.Rotation = 45
+                gradient.Parent = obj
+            end
+        end
+        
+        -- Rename main GUI
+        gui.Name = "SkyStoreV3"
+        print("✅ SkyStore Rebrand Complete!")
+    end
+    
+    -- Check all possible GUI locations
+    local locations = {
+        game:GetService("CoreGui"),
+        game.Players.LocalPlayer:WaitForChild("PlayerGui")
+    }
+    
+    for _, location in pairs(locations) do
+        for _, gui in pairs(location:GetChildren()) do
+            if gui.Name:lower():find("pat") or gui.Name:lower():find("store") then
+                rebrandGui(gui)
+            end
+        end
+    end
+end)
+
+-- 🌟 SKYSTORE LOADING SCREEN
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local Subtitle = Instance.new("TextLabel")
+local Bar = Instance.new("Frame")
+local BarFill = Instance.new("Frame")
+local Corner1 = Instance.new("UICorner")
+local Corner2 = Instance.new("UICorner")
+local Gradient = Instance.new("UIGradient")
+
+ScreenGui.Name = "SkyStoreLoader"
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ResetOnSpawn = false
+
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 25)
+MainFrame.Position = UDim2.new(0.5, 0, 0.5, 0)
+MainFrame.Size = UDim2.new(0, 400, 0, 200)
+MainFrame.Active = true
+
+Title.Parent = MainFrame
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0, 0, 0, 20)
+Title.Size = UDim2.new(1, 0, 0, 50)
+Title.Font = Enum.Font.GothamBlack
+Title.Text = "🌀 SKYSTORE V3.3"
+Title.TextColor3 = Color3.fromRGB(0, 255, 255)
+Title.TextScaled = true
+
+Subtitle.Parent = MainFrame
+Subtitle.BackgroundTransparency = 1
+Subtitle.Position = UDim2.new(0, 0, 0, 75)
+Subtitle.Size = UDim2.new(1, 0, 0, 30)
+Subtitle.Font = Enum.Font.Gotham
+Subtitle.Text = "Loading Premium Features..."
+Subtitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+Subtitle.TextScaled = true
+
+Bar.Parent = MainFrame
+Bar.BackgroundColor3 = Color3.fromRGB(40, 40, 50)
+Bar.Position = UDim2.new(0.1, 0, 0, 120)
+Bar.Size = UDim2.new(0.8, 0, 0, 20)
+
+BarFill.Parent = Bar
+BarFill.BackgroundColor3 = Color3.fromRGB(0, 255, 255)
+BarFill.Size = UDim2.new(0, 0, 1, 0)
+BarFill.Position = UDim2.new(0, 0, 0, 0)
+
+-- Corners & Gradient
+Corner1.CornerRadius = UDim.new(0, 16)
+Corner1.Parent = MainFrame
+Corner2.CornerRadius = UDim.new(0, 8)
+Corner2.Parent = Bar
+Gradient.Color = ColorSequence.new{
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(0, 50, 100)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 255, 255))
+}
+Gradient.Rotation = 45
+Gradient.Parent = MainFrame
+
+-- Animate loading bar
+local tween = game:GetService("TweenService")
+tween:Create(BarFill, TweenInfo.new(2.5, Enum.EasingStyle.Back), {Size = UDim2.new(1, 0, 1, 0)}):Play()
+
+wait(3)
+tween:Create(MainFrame, TweenInfo.new(1), {Size = UDim2.new(0, 0, 0, 0)}):Play()
+wait(1)
+ScreenGui:Destroy()
+
+print("🌀 SKYSTORE V3.3 FULLY LOADED! Enjoy bro! 🔥")
